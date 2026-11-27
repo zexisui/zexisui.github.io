@@ -3,95 +3,559 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Zexi Liu Portfolio</title>
+  <title>Zexi | Personal Website</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
   <style>
+    :root {
+      --indigo: #343D60;
+      --ivory: #F6F3EB;
+      --muted: #687393;
+      --lavender: #B4B9CD;
+      --bg: var(--ivory);
+      --text: var(--indigo);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: Arial, sans-serif;
-      max-width: 800px;
-      margin: 40px auto;
-      padding: 0 20px;
-      line-height: 1.6;
-      color: #222;
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.8;
+      transition: background 0.4s, color 0.4s;
     }
 
-    header {
+    body.dark {
+      --bg: #343D60;
+      --text: #F6F3EB;
+      --muted: #C9CDDE;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    /* Navigation */
+
+    nav {
+      width: 100%;
+      padding: 24px 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #343D60;
+      color: #F6F3EB;
+    }
+
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px;
+      font-style: italic;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 14px;
+    }
+
+    .nav-links a:hover {
+      color: #B4B9CD;
+    }
+
+    .theme-toggle {
+      border: none;
+      background: transparent;
+      color: inherit;
+      font-size: 20px;
+    }
+
+    /* Beyond Work dropdown */
+
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown summary {
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .dropdown summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: 35px;
+      right: 0;
+      width: 200px;
+      padding: 12px;
+      background: #343D60;
+      border: 1px solid #687393;
+      z-index: 20;
+    }
+
+    .dropdown-menu a {
+      display: block;
+      padding: 10px 14px;
+    }
+
+    .dropdown-menu a:hover {
+      background: #454E72;
+    }
+
+    /* Homepage */
+
+    .hero {
+      min-height: calc(100svh - 102px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       text-align: center;
-      margin-bottom: 40px;
+      padding: 70px 24px;
+      position: relative;
     }
 
-    section {
+    .hero-content {
+      max-width: 720px;
+      animation: fadeIn 1.2s ease both;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(52px, 6vw, 88px);
+      line-height: 1.2;
+      margin: 0 0 24px;
+    }
+
+    .tagline {
+      font-size: clamp(17px, 2vw, 23px);
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+
+    .intro {
+      max-width: 600px;
+      margin: 0 auto;
+      font-size: 16px;
+      color: var(--muted);
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 30px;
+      margin-top: 35px;
+      font-size: 14px;
+    }
+
+    .social-links a {
+      border-bottom: 1px solid transparent;
+    }
+
+    .social-links a:hover {
+      border-color: currentColor;
+    }
+
+    .scroll-down {
+      position: absolute;
+      bottom: 24px;
+      font-size: 26px;
+      color: var(--muted);
+      animation: float 2s ease-in-out infinite;
+    }
+
+    /* About section */
+
+    .about {
+      background: #343D60;
+      color: #F6F3EB;
+      padding: 90px 8%;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: 48px;
+      margin: 0 0 40px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 65px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .about-text {
+      color: #D5D7E5;
+      font-size: 16px;
+    }
+
+    .about-text p:first-child {
+      margin-top: 0;
+    }
+
+    .timeline {
+      border-left: 1px solid #8992AF;
+      padding-left: 30px;
+    }
+
+    .timeline-item {
+      position: relative;
       margin-bottom: 35px;
     }
 
-    h2 {
-      margin-bottom: 10px;
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -35px;
+      top: 12px;
+      width: 9px;
+      height: 9px;
+      background: #F6F3EB;
+      border-radius: 50%;
     }
-.intro {
-  display: flex;
-  align-items: center;
-  gap: 40px;
-  margin-bottom: 40px;
-}
 
-.profile-photo {
-  width: 220px;
-  height: 280px;
-  object-fit: cover;
-  object-position: center;
-  border-radius: 16px;
-}
+    .timeline-item h3 {
+      font-size: 18px;
+      font-weight: 500;
+      margin: 0;
+    }
 
-.intro-text {
-  flex: 1;
-}
+    .timeline-item p {
+      color: #D5D7E5;
+      font-size: 14px;
+      margin: 5px 0;
+    }
 
-@media (max-width: 650px) {
-  .intro {
-    flex-direction: column;
-    text-align: center;
-  }
-}
+    .date {
+      color: #B4B9CD;
+      font-size: 13px;
+    }
+
+    footer {
+      background: #343D60;
+      color: #B4B9CD;
+      text-align: center;
+      padding: 24px;
+      font-size: 12px;
+      border-top: 1px solid #687393;
+    }
+
+    /* Memoji entrance animation */
+
+    .welcome {
+      position: fixed;
+      inset: 0;
+      background: #F6F3EB;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .welcome[hidden] {
+      display: none;
+    }
+
+    .memoji {
+      width: min(65vw, 560px);
+      max-height: 65vh;
+      object-fit: contain;
+      animation: popAndFall 2.8s ease both;
+    }
+
+    .greeting {
+      position: absolute;
+      top: 10%;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 55px;
+      color: #343D60;
+      animation: fadeIn 0.8s ease both;
+    }
+
+    .skip {
+      position: absolute;
+      top: 24px;
+      right: 30px;
+      border: none;
+      background: transparent;
+      color: #343D60;
+    }
+
+    @keyframes popAndFall {
+      0% {
+        transform: translateY(120vh) scale(0.8);
+      }
+      25% {
+        transform: translateY(-20px) scale(1.04);
+      }
+      40% {
+        transform: translateY(0) rotate(-5deg);
+      }
+      55% {
+        transform: rotate(5deg);
+      }
+      68% {
+        transform: rotate(-3deg);
+      }
+      78% {
+        transform: rotate(15deg);
+      }
+      100% {
+        transform: translateY(130vh) rotate(45deg);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(7px);
+      }
+    }
+
+    @media (max-width: 760px) {
+      nav {
+        flex-direction: column;
+        gap: 12px;
+        padding: 15px;
+      }
+
+      .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        font-size: 12px;
+      }
+
+      .hero {
+        min-height: 80svh;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .about {
+        padding: 60px 7%;
+      }
+
+      .memoji {
+        width: 85vw;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
   </style>
 </head>
 
 <body>
 
-  <section class="intro">
-
-  <img src="Profile.JPG" alt="Zexi Liu" class="profile-photo">
-
-  <div class="intro-text">
-    <h1>Zexi Liu</h1>
-    <p>Business Analytics · SQL · Python · Tableau</p>
-
-    <h2>About Me</h2>
-    <p>
-      I am currently pursuing a Master of Management in Analytics at McGill University,
-      building on my undergraduate background in Business Analytics.
-      I am interested in applying data analytics to practical business
-      problems, particularly in business intelligence, operations,
-      and data-driven decision making.
-    </p>
+  <div class="welcome" id="welcome" hidden>
+    <button class="skip" id="skip">Skip ↗</button>
+    <div class="greeting">Hey there!</div>
+    <img
+      class="memoji"
+      id="memoji"
+      alt="Zexi's waving Memoji"
+    >
   </div>
 
-</section>
-<section>
-  <h2>Education</h2>
-  <p>Master of Management in Analytics</strong>, McGill University — 2027</p>
-  <p>B.Com. in Business Analytics</strong>, McGill University — 2026</p>
-</section>
+  <nav>
+    <a class="logo" href="index.html">Z.</a>
 
-<section>
-  <h2>Projects</h2>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="experience.html">Experience</a>
+      <a href="projects.html">Projects</a>
 
-  <h3>Semantic Search & Vector Database Project</h3>
-  <p>
-    Built a prototype comparing traditional keyword search with
-    vector-based semantic retrieval for business documents.
-  </p>
-</section>
+      <details class="dropdown">
+        <summary>Beyond Work ▾</summary>
+        <div class="dropdown-menu">
+          <a href="travel.html">Across the World ↗</a>
+          <a href="music.html">Life in Music ↗</a>
+        </div>
+      </details>
 
+      <a href="cv.html">CV</a>
+
+      <button
+        class="theme-toggle"
+        id="themeToggle"
+        aria-label="Switch color theme"
+      >☾</button>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Hi, I'm Zexi~</h1>
+
+        <p class="tagline">
+          At the intersection of business and analytics.
+        </p>
+
+        <p class="intro">
+          Currently pursuing a Master of Management in
+          Analytics at McGill University, with an interest
+          in business strategy, quantitative problem-solving,
+          and data-informed decision-making.
+        </p>
+
+        <div class="social-links">
+          <a href="https://github.com/zexisui"
+             target="_blank"
+             rel="noopener noreferrer">
+            GitHub ↗
+          </a>
+          <a href="cv.html">Résumé ↗</a>
+        </div>
+      </div>
+
+      <a href="#about"
+         class="scroll-down"
+         aria-label="Scroll to About">⌄</a>
+    </section>
+
+    <section class="about" id="about">
+      <h2 class="section-title">About.</h2>
+
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            I am currently pursuing a Master of Management
+            in Analytics at McGill University's Desautels
+            Faculty of Management, where I also completed
+            my Bachelor of Commerce in Business Analytics.
+          </p>
+
+          <p>
+            My interests lie in quantitative problem-solving,
+            business strategy, and translating analytical
+            insights into meaningful business decisions.
+          </p>
+
+          <p>
+            Having studied in Canada and Singapore,
+            I value international perspectives, adaptability,
+            and continuous learning.
+          </p>
+        </div>
+
+        <div class="timeline">
+
+          <div class="timeline-item">
+            <h3>McGill University</h3>
+            <p>Master of Management in Analytics</p>
+            <span class="date">2026 – Present</span>
+          </div>
+
+          <div class="timeline-item">
+            <h3>McGill University</h3>
+            <p>Bachelor of Commerce — Business Analytics</p>
+            <span class="date">2023 – 2026</span>
+          </div>
+
+          <div class="timeline-item">
+            <h3>National University of Singapore</h3>
+            <p>International Exchange</p>
+            <span class="date">Spring 2025</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Zexi Liu
+  </footer>
+
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+
+      themeToggle.textContent =
+        document.body.classList.contains('dark') ? '☀' : '☾';
+    });
+
+    const welcome = document.getElementById('welcome');
+    const memoji = document.getElementById('memoji');
+    const skip = document.getElementById('skip');
+
+    function closeWelcome() {
+      welcome.hidden = true;
+      sessionStorage.setItem('welcomed', 'true');
+    }
+
+    skip.addEventListener('click', closeWelcome);
+
+    const reducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    if (!sessionStorage.getItem('welcomed') && !reducedMotion) {
+      memoji.onload = () => {
+        welcome.hidden = false;
+        setTimeout(closeWelcome, 2900);
+      };
+
+      memoji.onerror = () => {
+        welcome.hidden = true;
+      };
+
+      memoji.src = 'assets/memoji-wave.png';
+    }
+  </script>
 
 </body>
 </html>
