@@ -1,21 +1,31 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Zexi | Personal Website</title>
+  <meta name="description" content="Zexi Liu — Business, Analytics and Beyond.">
+  <title>Zexi Liu | Personal Website</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
 
   <style>
+
+    /* =========================
+       01. Color & Typography
+    ========================= */
+
     :root {
       --indigo: #343D60;
       --ivory: #F6F3EB;
+      --lavender: #DADDE8;
       --muted: #687393;
-      --lavender: #B4B9CD;
-      --bg: var(--ivory);
-      --text: var(--indigo);
+      --bg: #F6F3EB;
+      --text: #343D60;
+      --secondary-text: #687393;
+      --line: #D4D4DE;
     }
 
     * {
@@ -30,15 +40,17 @@
       margin: 0;
       background: var(--bg);
       color: var(--text);
-      font-family: 'Inter', sans-serif;
+      font-family: 'Lora', Georgia, serif;
+      font-weight: 400;
       line-height: 1.8;
-      transition: background 0.4s, color 0.4s;
+      transition: background 0.3s, color 0.3s;
     }
 
     body.dark {
       --bg: #343D60;
       --text: #F6F3EB;
-      --muted: #C9CDDE;
+      --secondary-text: #CDD1E0;
+      --line: #687393;
     }
 
     a {
@@ -51,22 +63,23 @@
       cursor: pointer;
     }
 
-    /* Navigation */
+    /* =========================
+       02. Navigation
+    ========================= */
 
     nav {
-      width: 100%;
-      padding: 24px 6%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: #343D60;
-      color: #F6F3EB;
+      padding: 24px 6%;
+      background: var(--indigo);
+      color: var(--ivory);
     }
 
     .logo {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 30px;
+      font-size: 28px;
       font-style: italic;
+      font-weight: 500;
     }
 
     .nav-links {
@@ -76,15 +89,20 @@
       font-size: 14px;
     }
 
+    .nav-links a {
+      transition: opacity 0.2s;
+    }
+
     .nav-links a:hover {
-      color: #B4B9CD;
+      opacity: 0.65;
     }
 
     .theme-toggle {
-      border: none;
       background: transparent;
-      color: inherit;
-      font-size: 20px;
+      border: none;
+      color: var(--ivory);
+      font-size: 22px;
+      padding: 0 4px;
     }
 
     /* Beyond Work dropdown */
@@ -104,101 +122,148 @@
 
     .dropdown-menu {
       position: absolute;
-      top: 35px;
+      top: 36px;
       right: 0;
-      width: 200px;
-      padding: 12px;
-      background: #343D60;
+      width: 220px;
+      background: var(--indigo);
+      color: var(--ivory);
+      padding: 10px;
       border: 1px solid #687393;
+      border-radius: 8px;
       z-index: 20;
+      box-shadow: 0 8px 24px #00000012;
     }
 
     .dropdown-menu a {
       display: block;
       padding: 10px 14px;
+      border-radius: 4px;
     }
 
     .dropdown-menu a:hover {
       background: #454E72;
     }
 
-    /* Homepage */
+    /* =========================
+       03. Homepage
+    ========================= */
 
     .hero {
-      min-height: calc(100svh - 102px);
+      min-height: calc(100svh - 100px);
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
+      flex-direction: column;
       text-align: center;
-      padding: 70px 24px;
       position: relative;
+      padding: 45px 24px 85px;
     }
 
     .hero-content {
-      max-width: 720px;
-      animation: fadeIn 1.2s ease both;
+      width: 100%;
+      max-width: 760px;
+    }
+
+    /* Static Memoji avatar */
+
+    .avatar-frame {
+      width: 180px;
+      height: 180px;
+      margin: 0 auto 28px;
+      border-radius: 50%;
+      background: #E1E3ED;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .avatar {
+      position: absolute;
+      width: 185%;
+      max-width: none;
+      height: auto;
+      left: -52%;
+      top: -83%;
     }
 
     .hero h1 {
-      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-family: 'Lora', Georgia, serif;
+      font-size: clamp(38px, 5vw, 64px);
+      font-weight: 400;
       font-style: italic;
-      font-weight: 500;
-      font-size: clamp(52px, 6vw, 88px);
-      line-height: 1.2;
-      margin: 0 0 24px;
+      letter-spacing: -1.8px;
+      line-height: 1.3;
+      margin: 0 0 22px;
     }
 
     .tagline {
-      font-size: clamp(17px, 2vw, 23px);
+      font-size: clamp(16px, 2vw, 21px);
       font-weight: 500;
-      margin-bottom: 20px;
+      margin: 0 0 20px;
     }
 
     .intro {
-      max-width: 600px;
+      max-width: 620px;
       margin: 0 auto;
       font-size: 16px;
-      color: var(--muted);
+      color: var(--secondary-text);
+      line-height: 1.9;
     }
+
+    /* Social links */
 
     .social-links {
       display: flex;
       justify-content: center;
+      align-items: center;
       flex-wrap: wrap;
-      gap: 30px;
-      margin-top: 35px;
+      gap: 26px;
+      margin-top: 28px;
       font-size: 14px;
     }
 
     .social-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       border-bottom: 1px solid transparent;
+      transition: border-color 0.2s;
     }
 
     .social-links a:hover {
       border-color: currentColor;
     }
 
-    .scroll-down {
-      position: absolute;
-      bottom: 24px;
-      font-size: 26px;
-      color: var(--muted);
-      animation: float 2s ease-in-out infinite;
+    .social-links svg {
+      width: 19px;
+      height: 19px;
     }
 
-    /* About section */
+    .scroll-down {
+      position: absolute;
+      bottom: 25px;
+      color: var(--secondary-text);
+      font-size: 26px;
+    }
+
+    /* =========================
+       04. About Section
+    ========================= */
 
     .about {
-      background: #343D60;
-      color: #F6F3EB;
-      padding: 90px 8%;
+      background: var(--indigo);
+      color: var(--ivory);
+      padding: 80px 8% 90px;
+    }
+
+    .about-container {
+      max-width: 1150px;
+      margin: 0 auto;
     }
 
     .section-title {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-weight: 500;
-      font-size: 48px;
+      font-size: 38px;
+      font-weight: 400;
+      letter-spacing: -0.8px;
       margin: 0 0 40px;
     }
 
@@ -206,221 +271,197 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 65px;
-      max-width: 1200px;
-      margin: auto;
+      align-items: start;
     }
 
     .about-text {
-      color: #D5D7E5;
       font-size: 16px;
+      line-height: 1.95;
+      color: #E0E1EA;
     }
 
-    .about-text p:first-child {
-      margin-top: 0;
+    .about-text p {
+      margin: 0 0 22px;
+    }
+
+    /* =========================
+       05. Education Timeline
+    ========================= */
+
+    .education-heading {
+      font-size: 20px;
+      font-weight: 500;
+      margin: 0 0 28px;
     }
 
     .timeline {
       border-left: 1px solid #8992AF;
-      padding-left: 30px;
+      padding-left: 28px;
+      margin-left: 5px;
     }
 
     .timeline-item {
       position: relative;
-      margin-bottom: 35px;
+      display: flex;
+      align-items: flex-start;
+      gap: 17px;
+      padding-bottom: 34px;
+    }
+
+    .timeline-item:last-child {
+      padding-bottom: 0;
     }
 
     .timeline-item::before {
       content: '';
       position: absolute;
-      left: -35px;
-      top: 12px;
+      left: -33px;
+      top: 18px;
       width: 9px;
       height: 9px;
-      background: #F6F3EB;
+      background: var(--ivory);
       border-radius: 50%;
     }
 
-    .timeline-item h3 {
-      font-size: 18px;
-      font-weight: 500;
-      margin: 0;
+    .school-logo {
+      width: 52px;
+      height: 52px;
+      flex-shrink: 0;
+      border-radius: 8px;
+      background: var(--ivory);
+      padding: 7px;
+      object-fit: contain;
     }
 
-    .timeline-item p {
-      color: #D5D7E5;
+    .school-info {
+      flex: 1;
+    }
+
+    .school-info h3 {
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.5;
+      margin: 0 0 5px;
+    }
+
+    .school-info p {
       font-size: 14px;
-      margin: 5px 0;
+      color: #E0E1EA;
+      line-height: 1.6;
+      margin: 0 0 6px;
     }
 
     .date {
-      color: #B4B9CD;
       font-size: 13px;
+      color: #B4B9CD;
     }
+
+    /* =========================
+       06. Footer
+    ========================= */
 
     footer {
-      background: #343D60;
+      padding: 24px;
+      background: var(--indigo);
       color: #B4B9CD;
       text-align: center;
-      padding: 24px;
+      border-top: 1px solid #596383;
       font-size: 12px;
-      border-top: 1px solid #687393;
     }
 
-    /* Memoji entrance animation */
-
-    .welcome {
-      position: fixed;
-      inset: 0;
-      background: #F6F3EB;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .welcome[hidden] {
-      display: none;
-    }
-
-    .memoji {
-      width: min(65vw, 560px);
-      max-height: 65vh;
-      object-fit: contain;
-      animation: popAndFall 2.8s ease both;
-    }
-
-    .greeting {
-      position: absolute;
-      top: 10%;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-style: italic;
-      font-size: 55px;
-      color: #343D60;
-      animation: fadeIn 0.8s ease both;
-    }
-
-    .skip {
-      position: absolute;
-      top: 24px;
-      right: 30px;
-      border: none;
-      background: transparent;
-      color: #343D60;
-    }
-
-    @keyframes popAndFall {
-      0% {
-        transform: translateY(120vh) scale(0.8);
-      }
-      25% {
-        transform: translateY(-20px) scale(1.04);
-      }
-      40% {
-        transform: translateY(0) rotate(-5deg);
-      }
-      55% {
-        transform: rotate(5deg);
-      }
-      68% {
-        transform: rotate(-3deg);
-      }
-      78% {
-        transform: rotate(15deg);
-      }
-      100% {
-        transform: translateY(130vh) rotate(45deg);
-      }
-    }
-
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(12px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @keyframes float {
-      0%, 100% {
-        transform: translateY(0);
-      }
-      50% {
-        transform: translateY(7px);
-      }
-    }
+    /* =========================
+       07. Mobile Layout
+    ========================= */
 
     @media (max-width: 760px) {
+
       nav {
         flex-direction: column;
-        gap: 12px;
-        padding: 15px;
+        gap: 14px;
+        padding: 18px 15px;
       }
 
       .nav-links {
         justify-content: center;
         flex-wrap: wrap;
-        gap: 15px;
+        gap: 12px 18px;
         font-size: 12px;
       }
 
       .hero {
-        min-height: 80svh;
+        min-height: 82svh;
+        padding: 45px 24px 80px;
+      }
+
+      .avatar-frame {
+        width: 150px;
+        height: 150px;
+        margin-bottom: 24px;
+      }
+
+      .hero h1 {
+        letter-spacing: -1px;
+      }
+
+      .intro {
+        font-size: 14px;
+      }
+
+      .about {
+        padding: 55px 7%;
       }
 
       .about-grid {
         grid-template-columns: 1fr;
-        gap: 30px;
+        gap: 35px;
       }
 
-      .about {
-        padding: 60px 7%;
+      .section-title {
+        font-size: 32px;
+        margin-bottom: 25px;
       }
 
-      .memoji {
-        width: 85vw;
+      .school-logo {
+        width: 45px;
+        height: 45px;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation: none !important;
-        transition: none !important;
+      * {
         scroll-behavior: auto !important;
+        transition: none !important;
       }
     }
+
   </style>
 </head>
 
 <body>
 
-  <div class="welcome" id="welcome" hidden>
-    <button class="skip" id="skip">Skip ↗</button>
-    <div class="greeting">Hey there!</div>
-    <img
-      class="memoji"
-      id="memoji"
-      alt="Zexi's waving Memoji"
-    >
-  </div>
+  <!-- Navigation -->
 
   <nav>
+
     <a class="logo" href="index.html">Z.</a>
 
     <div class="nav-links">
+
       <a href="#about">About</a>
+
       <a href="experience.html">Experience</a>
+
       <a href="projects.html">Projects</a>
 
-      <details class="dropdown">
+      <details class="dropdown" id="beyondWork">
+
         <summary>Beyond Work ▾</summary>
+
         <div class="dropdown-menu">
           <a href="travel.html">Across the World ↗</a>
           <a href="music.html">Life in Music ↗</a>
         </div>
+
       </details>
 
       <a href="cv.html">CV</a>
@@ -430,12 +471,29 @@
         id="themeToggle"
         aria-label="Switch color theme"
       >☾</button>
+
     </div>
+
   </nav>
 
   <main>
+
+    <!-- Homepage -->
+
     <section class="hero">
+
       <div class="hero-content">
+
+        <div class="avatar-frame">
+
+          <img
+            src="assets/memoji-wave.png"
+            alt="Zexi's Memoji avatar"
+            class="avatar"
+          >
+
+        </div>
+
         <h1>Hi, I'm Zexi~</h1>
 
         <p class="tagline">
@@ -450,111 +508,237 @@
         </p>
 
         <div class="social-links">
-          <a href="https://github.com/zexisui"
-             target="_blank"
-             rel="noopener noreferrer">
-            GitHub ↗
+
+          <a
+            href="https://github.com/zexisui"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.3 6.2-1.5 6.2-6.8a5.3 5.3 0 0 0-1.4-3.7 5 5 0 0 0-.1-3.7S17.7 1 15 2.7a13.4 13.4 0 0 0-7 0C5.3 1 4.2 1.3 4.2 1.3A5 5 0 0 0 4.1 5 5.3 5.3 0 0 0 2.7 8.7c0 5.3 3.2 6.5 6.2 6.8A3.4 3.4 0 0 0 8 18.1V22"/>
+            </svg>
+            GitHub
           </a>
-          <a href="cv.html">Résumé ↗</a>
+
+          <a href="cv.html">
+            Résumé ↗
+          </a>
+
         </div>
+
       </div>
 
-      <a href="#about"
-         class="scroll-down"
-         aria-label="Scroll to About">⌄</a>
+      <a
+        href="#about"
+        class="scroll-down"
+        aria-label="Scroll to About"
+      >⌄</a>
+
     </section>
+
+    <!-- About -->
 
     <section class="about" id="about">
-      <h2 class="section-title">About.</h2>
 
-      <div class="about-grid">
-        <div class="about-text">
-          <p>
-            I am currently pursuing a Master of Management
-            in Analytics at McGill University's Desautels
-            Faculty of Management, where I also completed
-            my Bachelor of Commerce in Business Analytics.
-          </p>
+      <div class="about-container">
 
-          <p>
-            My interests lie in quantitative problem-solving,
-            business strategy, and translating analytical
-            insights into meaningful business decisions.
-          </p>
+        <h2 class="section-title">About.</h2>
 
-          <p>
-            Having studied in Canada and Singapore,
-            I value international perspectives, adaptability,
-            and continuous learning.
-          </p>
+        <div class="about-grid">
+
+          <div class="about-text">
+
+            <p>
+              I am currently pursuing a Master of Management
+              in Analytics at McGill University's Desautels
+              Faculty of Management, where I also completed
+              my Bachelor of Commerce in Business Analytics.
+            </p>
+
+            <p>
+              My interests lie in quantitative problem-solving,
+              business strategy, and translating analytical
+              insights into meaningful business decisions.
+            </p>
+
+            <p>
+              Having studied in Canada and Singapore,
+              I value international perspectives,
+              adaptability, and continuous learning.
+            </p>
+
+          </div>
+
+          <!-- Education Timeline -->
+
+          <div class="education">
+
+            <h3 class="education-heading">Education</h3>
+
+            <div class="timeline">
+
+              <div class="timeline-item">
+
+                <img
+                  src="assets/mcgill.png"
+                  alt="McGill University crest"
+                  class="school-logo"
+                  onerror="this.hidden=true"
+                >
+
+                <div class="school-info">
+
+                  <h3>McGill University</h3>
+
+                  <p>
+                    Master of Management in Analytics
+                  </p>
+
+                  <span class="date">
+                    2026 – Present
+                  </span>
+
+                </div>
+
+              </div>
+
+              <div class="timeline-item">
+
+                <img
+                  src="assets/mcgill.png"
+                  alt="McGill University crest"
+                  class="school-logo"
+                  onerror="this.hidden=true"
+                >
+
+                <div class="school-info">
+
+                  <h3>McGill University</h3>
+
+                  <p>
+                    Bachelor of Commerce<br>
+                    Business Analytics
+                  </p>
+
+                  <span class="date">
+                    2023 – 2026
+                  </span>
+
+                </div>
+
+              </div>
+
+              <div class="timeline-item">
+
+                <img
+                  src="assets/nus.png"
+                  alt="National University of Singapore crest"
+                  class="school-logo"
+                  onerror="this.hidden=true"
+                >
+
+                <div class="school-info">
+
+                  <h3>
+                    National University of Singapore
+                  </h3>
+
+                  <p>
+                    International Exchange
+                  </p>
+
+                  <span class="date">
+                    Spring 2025
+                  </span>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
         </div>
 
-        <div class="timeline">
-
-          <div class="timeline-item">
-            <h3>McGill University</h3>
-            <p>Master of Management in Analytics</p>
-            <span class="date">2026 – Present</span>
-          </div>
-
-          <div class="timeline-item">
-            <h3>McGill University</h3>
-            <p>Bachelor of Commerce — Business Analytics</p>
-            <span class="date">2023 – 2026</span>
-          </div>
-
-          <div class="timeline-item">
-            <h3>National University of Singapore</h3>
-            <p>International Exchange</p>
-            <span class="date">Spring 2025</span>
-          </div>
-
-        </div>
       </div>
+
     </section>
+
   </main>
+
+  <!-- Footer -->
 
   <footer>
     © 2026 Zexi Liu
   </footer>
 
   <script>
-    const themeToggle = document.getElementById('themeToggle');
+
+    /* Theme switch */
+
+    const themeToggle =
+      document.getElementById('themeToggle');
+
+    function updateThemeIcon() {
+      const isDark =
+        document.body.classList.contains('dark');
+
+      themeToggle.textContent = isDark ? '☀' : '☾';
+      themeToggle.setAttribute('aria-pressed', String(isDark));
+    }
+
+    if (localStorage.getItem('theme') === 'dark') {
+      document.body.classList.add('dark');
+    }
+
+    updateThemeIcon();
 
     themeToggle.addEventListener('click', () => {
+
       document.body.classList.toggle('dark');
 
-      themeToggle.textContent =
-        document.body.classList.contains('dark') ? '☀' : '☾';
+      const isDark =
+        document.body.classList.contains('dark');
+
+      localStorage.setItem(
+        'theme',
+        isDark ? 'dark' : 'light'
+      );
+
+      updateThemeIcon();
+
     });
 
-    const welcome = document.getElementById('welcome');
-    const memoji = document.getElementById('memoji');
-    const skip = document.getElementById('skip');
+    /* Close dropdown when clicking outside */
 
-    function closeWelcome() {
-      welcome.hidden = true;
-      sessionStorage.setItem('welcomed', 'true');
-    }
+    const beyondWork =
+      document.getElementById('beyondWork');
 
-    skip.addEventListener('click', closeWelcome);
+    document.addEventListener('click', (event) => {
 
-    const reducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches;
+      if (!beyondWork.contains(event.target)) {
+        beyondWork.removeAttribute('open');
+      }
 
-    if (!sessionStorage.getItem('welcomed') && !reducedMotion) {
-      memoji.onload = () => {
-        welcome.hidden = false;
-        setTimeout(closeWelcome, 2900);
-      };
+    });
 
-      memoji.onerror = () => {
-        welcome.hidden = true;
-      };
+    document.addEventListener('keydown', (event) => {
 
-      memoji.src = 'assets/memoji-wave.png';
-    }
+      if (event.key === 'Escape') {
+        beyondWork.removeAttribute('open');
+      }
+
+    });
+
   </script>
 
 </body>
