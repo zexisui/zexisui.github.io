@@ -414,3 +414,26 @@ html.dark body.journey-body {
         background-attachment: scroll;
     }
 }
+
+
+/* Mobile starry background fix */
+@media (max-width: 760px) {
+    html.dark body.journey-body {
+        background: #081222 !important;
+        isolation: isolate;
+    }
+
+    html.dark body.journey-body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        background:
+            linear-gradient(#08122299, #081222c9),
+            url('assets/starry-night.jpg')
+            center 55% / cover no-repeat;
+        z-index: -1;
+        pointer-events: none;
+    }
+}
