@@ -1,0 +1,416 @@
+/* About — Personal Journey */
+
+body.journey-body {
+    --paper: #E5E7F6;
+    --ink: #303852;
+    --secondary: #626B85;
+    --surface: rgba(250,249,255,.78);
+    --edge: rgba(83,91,130,.13);
+    --shadow: rgba(53,61,103,.045);
+
+    background: var(--paper);
+    color: var(--ink);
+}
+
+html.dark body.journey-body {
+    --paper: #111A2C;
+    --ink: #F3F1FA;
+    --secondary: #BBC4DC;
+    --surface: rgba(24,34,57,.84);
+    --edge: rgba(216,222,249,.17);
+    --shadow: rgba(0,0,0,.12);
+
+    background:
+        linear-gradient(rgba(12,20,38,.25),rgba(12,20,38,.25)),
+        url('assets/starry-night.jpg') center / cover fixed;
+}
+
+/* Navigation */
+
+.journey-body > nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #343D60;
+}
+
+html.dark .journey-body > nav {
+    background: #111A2C;
+}
+
+.journey-body > footer {
+    background: #343D60;
+    color: #E5E7F6;
+}
+
+html.dark .journey-body > footer {
+    background: #111A2C;
+}
+
+/* Page structure */
+
+.journey-body .journey {
+    box-sizing: border-box;
+    width: min(1100px, 100%);
+    max-width: none;
+    margin: 0 auto;
+    padding: 65px 48px 90px;
+    background: transparent;
+    color: var(--ink);
+    text-align: left;
+    font-family: 'Lora', Georgia, serif;
+}
+
+.journey .journey-section {
+    margin: 0 0 76px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    min-height: 0;
+    height: auto;
+}
+
+.journey .journey-section:last-child {
+    margin-bottom: 0;
+}
+
+.journey h2 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(32px, 3.8vw, 46px);
+    font-style: normal;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.15;
+    margin: 0 0 28px;
+}
+
+/* Cards */
+
+.journey-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 20px;
+}
+
+.journey-card {
+    position: relative;
+    box-sizing: border-box;
+    min-width: 0;
+    padding: 30px;
+    background: var(--surface);
+    border: 1px solid var(--edge);
+    border-radius: 20px;
+    box-shadow: 0 8px 30px var(--shadow);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.journey-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 36px var(--shadow);
+}
+
+.journey-card.wide {
+    grid-column: 1 / -1;
+}
+
+.institution {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.degree-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid var(--edge);
+}
+
+.degree-grid > div + div {
+    border-left: 1px solid var(--edge);
+    padding-left: 30px;
+}
+
+/* Typography */
+
+.journey h3 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 29px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--ink);
+    margin: 7px 0 12px;
+}
+
+.journey h4 {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.6;
+    color: var(--ink);
+    margin: 6px 0;
+}
+
+.journey p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--ink);
+    margin: 6px 0;
+}
+
+.journey .location {
+    display: block;
+    font-family: Inter, sans-serif;
+    font-size: 10px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--secondary);
+}
+
+
+.journey .period,
+.journey .division {
+    font-family: Inter, sans-serif;
+    font-size: 12px;
+    color: var(--secondary);
+}
+
+.journey .card-date {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    font-family: Inter, sans-serif;
+    font-size: 12px;
+    color: var(--secondary);
+    text-align: right;
+}
+
+.journey .degree-grid .period {
+    text-align: left;
+}
+
+@media (max-width: 700px) {
+    .journey .card-date {
+        position: static;
+        display: block;
+        margin-bottom: 14px;
+        text-align: right;
+    }
+}
+
+
+.journey .company-description {
+    font-size: 13px;
+    color: var(--secondary);
+    font-style: normal;
+    line-height: 1.65;
+    margin: 6px 0 16px;
+}
+
+.journey .story {
+    margin-top: 12px;
+    line-height: 1.85;
+}
+
+.journey a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.journey a:hover {
+    text-decoration: underline;
+}
+
+/* Institution logos */
+
+.journey .school-logo,
+.journey .company-logo {
+    display: block;
+    flex-shrink: 0;
+    width: 66px;
+    height: 66px;
+    object-fit: contain;
+    margin: 0 0 18px;
+    padding: 0;
+    background: transparent;
+    box-sizing: border-box;
+}
+
+.journey .institution img {
+    margin: 0;
+}
+
+.journey .school-logo.mcgill {
+    transform: scale(1.15);
+}
+
+.journey .school-logo[src*="nus"],
+.journey .school-logo[src*="sjtu"] {
+    margin-top: 20px;
+}
+
+.journey .school-logo[src*="sjtu"] {
+    border-radius: 50%;
+}
+
+.journey .company-logo {
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+.journey .company-logo[src*="nextdriv"] {
+    background: #17263B;
+}
+
+/* Technical Skills */
+
+.journey .skills-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+    padding: 34px;
+}
+
+.skills-card h3 {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 18px;
+    font-weight: 500;
+    margin: 0 0 28px;
+}
+
+.tools-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 28px 16px;
+}
+
+.tool {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    font-family: Inter, sans-serif;
+    font-size: 12px;
+    color: var(--ink);
+}
+
+.tool img,
+.tool svg {
+    display: block;
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.expertise-side {
+    padding-left: 34px;
+    border-left: 1px solid var(--edge);
+}
+
+.expertise + .expertise {
+    margin-top: 20px;
+}
+
+.journey .expertise h4 {
+    margin: 0 0 4px;
+    font-size: 15px;
+}
+
+.journey .expertise p {
+    font-size: 13px;
+    color: var(--secondary);
+    margin: 0;
+}
+
+/* Scroll animation */
+
+.journey-card.entering {
+    animation: journey-enter .65s ease both;
+}
+
+@keyframes journey-enter {
+    from {
+        opacity: .35;
+        translate: 0 15px;
+    }
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 700px) {
+    .journey-body .journey {
+        padding: 38px 6% 60px;
+    }
+
+    .journey .journey-section {
+        margin-bottom: 48px;
+    }
+
+    .journey-grid,
+    .degree-grid,
+    .journey .skills-card {
+        grid-template-columns: 1fr;
+    }
+
+    .journey-card {
+        padding: 24px;
+        border-radius: 16px;
+    }
+
+    .degree-grid > div + div {
+        padding: 20px 0 0;
+        border-left: 0;
+        border-top: 1px solid var(--edge);
+    }
+
+    .expertise-side {
+        padding: 26px 0 0;
+        border-left: 0;
+        border-top: 1px solid var(--edge);
+    }
+
+    .institution {
+        gap: 16px;
+    }
+
+    .journey h3 {
+        font-size: 25px;
+    }
+
+    html.dark body.journey-body {
+        background-attachment: scroll;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .journey-card {
+        animation: none;
+        transition: none;
+    }
+
+    .journey-card:hover {
+        transform: none;
+    }
+}
+
+
+/* Unified dark background with Home */
+html.dark body.journey-body {
+    background:
+        linear-gradient(#08122299, #081222c9),
+        url('assets/starry-night.jpg') center 55% / cover no-repeat fixed;
+}
+
+@media (max-width: 700px) {
+    html.dark body.journey-body {
+        background-attachment: scroll;
+    }
+}

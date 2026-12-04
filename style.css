@@ -1,0 +1,224 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&display=swap');
+ :root{--bg:#F6F3EB;--text:#343D60;--muted:#687393;--line:#B4B9CD;--panel:#ffffff45} *{box-sizing:border-box} html{color-scheme:light} html.dark{color-scheme:dark;--bg:#172137;--text:#F6F3EB;--muted:#D5D7E5;--line:#687393;--panel:#ffffff08} body{margin:0;background:var(--bg);color:var(--text);font:16px/1.8 Inter,Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column} a{color:inherit;text-decoration:none} a:hover{text-decoration:underline} a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:5px} nav{background:#343D60;color:#F6F3EB;padding:20px 6%;display:flex;justify-content:flex-end;align-items:center;gap:28px;font-size:14px;flex-wrap:wrap} .dark nav{background:#111a2c} nav a[aria-current]{border-bottom:1px solid currentColor} button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;font-size:22px} details{position:relative} summary{cursor:pointer} .dropdown{position:absolute;right:0;top:35px;min-width:160px;background:#343D60;padding:12px 18px;z-index:10;border:1px solid #687393} .dropdown a{display:block;padding:5px 0} main{flex:1} .hero{min-height:calc(100svh - 130px);display:grid;place-items:center;text-align:center;padding:65px 24px} .dark .hero{background:linear-gradient(#08122299,#081222c9),url('assets/starry-night.jpg') center 55%/cover no-repeat;color:#F6F3EB} .hero-content{max-width:780px} h1,h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;line-height:1.15} h1{font-size:clamp(48px,6vw,80px);margin:0 0 20px} .hero h1{font-style:italic} .tagline{font-size:clamp(18px,2vw,23px);font-weight:500;margin:0 0 26px} .intro{max-width:680px;margin:0 auto;color:var(--muted)} .intro p{margin:0 0 18px} .dark .hero .intro{color:#F0EDF0} .social{display:flex;justify-content:center;gap:28px;margin-top:30px;font-size:14px} .page{max-width:1050px;margin:auto;padding:64px 28px 80px} .page h1{font-size:58px} h2{font-size:34px;margin:35px 0 18px} h3{font-size:17px;margin:0 0 6px} .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px} .tile{border:1px solid var(--line);padding:24px;background:var(--panel);border-radius:10px} .tile p,.muted{color:var(--muted)} .timeline{border-left:1px solid var(--line);padding-left:24px} .timeline article{margin:0 0 26px} .timeline p{margin:0} .tags{display:flex;gap:10px;flex-wrap:wrap} .tags span{border:1px solid var(--line);border-radius:30px;padding:5px 14px} footer{text-align:center;padding:18px;background:#343D60;color:#F6F3EB;font-size:12px} @media(max-width:650px){nav{justify-content:center;gap:14px;padding:15px;font-size:12px}.grid{grid-template-columns:1fr}.hero{padding:45px 20px}.page{padding:40px 20px}.page h1{font-size:46px}}
+
+.hero h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(48px, 5vw, 76px);
+}
+.hero .tagline {
+    font-size: 21px;
+    font-weight: 400;
+    letter-spacing: 0.4px;
+}
+.hero .intro {
+    max-width: 660px;
+    font-size: 15px;
+    line-height: 1.85;
+    font-weight: 400;
+    margin: 0 auto;
+}
+.hero .intro p {
+    margin: 18px 0;
+}
+nav {
+    font-size: 14px;
+}
+.beyond-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-top: 40px;
+}
+.beyond-links a {
+    padding: 24px 40px;
+    border: 1px solid currentColor;
+    border-radius: 8px;
+}
+
+
+
+body, nav, button {
+    font-family: 'Lora', Georgia, serif;
+    font-weight: 400;
+}
+
+.hero h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.hero .tagline {
+    font-weight: 400;
+}
+
+
+/* Editorial homepage layout */
+
+.hero {
+    align-items: flex-start;
+    justify-content: center;
+    text-align: left;
+    padding: 70px 8%;
+}
+
+.hero-content {
+    width: 100%;
+    max-width: 680px;
+    text-align: left;
+}
+
+.hero h1 {
+    text-align: left;
+    font-size: clamp(48px, 5vw, 76px);
+    margin-bottom: 24px;
+}
+
+.hero .tagline {
+    text-align: left;
+    font-size: 22px;
+    line-height: 1.5;
+    margin-bottom: 30px;
+}
+
+.hero .intro {
+    text-align: left;
+    max-width: 620px;
+    margin-left: 0;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.hero .social-links {
+    justify-content: flex-start;
+    margin-top: 28px;
+}
+
+@media (max-width: 760px) {
+    .hero {
+        padding: 50px 7%;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+}
+
+
+
+/* Lavender Pearl — Light Mode Only */
+
+html:not(.dark) .hero {
+    background-color: #EDE8F4;
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            rgba(100,100,120,0.035) 0px,
+            transparent 1px,
+            transparent 3px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            rgba(100,100,120,0.035) 0px,
+            transparent 1px,
+            transparent 3px
+        ),
+        radial-gradient(
+            ellipse at 15% 15%,
+            rgba(255,255,255,0.8),
+            transparent 55%
+        ),
+        radial-gradient(
+            ellipse at 85% 70%,
+            rgba(190,178,222,0.5),
+            transparent 60%
+        ),
+        linear-gradient(
+            125deg,
+            #F7F4F8 0%,
+            #F0EDF6 35%,
+            #DCD5EB 70%,
+            #E9E4F1 100%
+        );
+}
+
+
+
+/* Unified navigation and footer */
+html body header,
+html body nav,
+html body footer {
+    background: #343D60 !important;
+    color: #F6F3EB !important;
+}
+
+html body nav a,
+html body nav button,
+html body footer a {
+    color: #F6F3EB !important;
+}
+
+/* Final unified colors */
+html:root body nav,
+html:root body footer,
+html:root.dark body nav,
+html:root.dark body footer {
+    background: #253047 !important;
+    color: #F6F3EB !important;
+}
+
+html:root body nav a,
+html:root body nav button,
+html:root body footer a {
+    color: #F6F3EB !important;
+}
+/* End unified colors */
+
+/* Navigation font size */
+html body nav a {
+    font-size: 17px !important;
+}
+
+html body nav #themeToggle {
+    font-size: 26px !important;
+}
+
+
+/* Transparent cards in dark mode only */
+html.dark .journey-card,
+html.dark .project-card,
+html.dark .project-card .project-visual {
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+html.dark .journey-card,
+html.dark .project-card {
+    border-color: rgba(190, 200, 230, 0.22) !important;
+}
+
+/* Beyond Work back button */
+.beyond-back-row {
+    width: 100%;
+    text-align: left;
+    margin-bottom: 18px;
+}
+
+.beyond-back {
+    display: inline-flex;
+    align-items: center;
+    font-family: Inter, sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: inherit;
+    opacity: 0.65;
+    text-decoration: none;
+    background: transparent;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.beyond-back:hover {
+    opacity: 1;
+    transform: translateX(-4px);
+    text-decoration: none;
+}

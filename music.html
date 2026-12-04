@@ -1,0 +1,576 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Music | Zexi Liu</title><script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,500&family=Inter:wght@400;500;600&display=swap"><link rel="stylesheet" href="style.css">
+<style id="music-design">
+html:not(.dark) body {
+    --music-bg: #F8F5EE;
+    --music-text: #45405E;
+}
+
+html.dark body {
+    --music-bg: #E5E7F6;
+    --music-text: #303852;
+}
+
+html body,
+.music-page {
+    
+    
+}
+
+.music-page {
+    min-height: 85vh;
+    padding: 70px 24px;
+}
+
+.music-inner {
+    max-width: 860px;
+    margin: 0 auto;
+}
+
+.music-inner h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem;
+    font-weight: 400;
+    
+    margin-bottom: 12px;
+}
+
+.music-intro {
+    font-family: 'Lora', serif;
+    font-size: 1rem;
+    font-style: italic;
+    
+    margin-bottom: 36px;
+}
+
+.music-inner iframe {
+    display: block;
+    width: 100%;
+}
+
+@media (max-width: 700px) {
+    .music-page {
+        padding: 40px 20px;
+    }
+
+    .music-inner h1 {
+        font-size: 2.8rem;
+    }
+}
+</style>
+
+<style id="music-refinement">
+.music-inner {
+    max-width: 760px;
+}
+
+.music-inner h1 {
+    font-style: italic;
+    font-size: 3.8rem;
+    margin-bottom: 8px;
+}
+
+.music-inner .music-intro {
+    font-size: 0.95rem;
+    opacity: 0.8;
+    margin-bottom: 30px;
+}
+
+.music-page {
+    padding-top: 60px;
+    padding-bottom: 70px;
+}
+
+.music-inner iframe {
+    border-radius: 16px !important;
+    box-shadow: 0 12px 36px rgba(20, 27, 43, 0.08);
+}
+</style>
+
+<style id="music-decoration">
+.music-inner .music-intro::after {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 2px;
+    
+    margin-top: 18px;
+}
+
+.music-inner iframe {
+    outline: 6px solid rgba(181, 166, 206, 0.22);
+    outline-offset: 5px;
+    box-shadow: 0 16px 40px rgba(108, 88, 150, 0.12);
+}
+</style>
+
+<style id="music-viewport">
+body {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+}
+
+.music-page {
+    flex: 1;
+    min-height: 0 !important;
+    box-sizing: border-box;
+    padding: 28px 24px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.music-inner {
+    width: 100%;
+}
+
+.music-inner h1 {
+    margin-top: 0;
+    margin-bottom: 8px;
+}
+
+.music-inner .music-intro {
+    margin-bottom: 20px;
+}
+
+.music-inner iframe {
+    height: 380px;
+}
+
+body > nav,
+body > footer {
+    flex-shrink: 0;
+}
+</style>
+
+
+
+<style id="music-centered">
+.music-inner {
+    width: 100%;
+    max-width: 760px !important;
+    margin: 0 auto;
+}
+
+.music-page {
+    padding-top: 16px !important;
+    padding-bottom: 48px !important;
+}
+
+.music-inner h1 {
+    margin-top: 0;
+    margin-bottom: 4px;
+}
+
+.music-inner .music-intro {
+    margin-bottom: 16px;
+}
+
+.music-inner iframe {
+    width: 100%;
+    height: 380px;
+    margin: 0 auto;
+}
+</style>
+
+<style id="music-gramophone">
+.music-inner {
+    position: relative;
+    transform: none;
+}
+
+
+
+@media (max-width: 650px) {
+    
+
+    .music-inner {
+        transform: none;
+    }
+}
+</style>
+
+<style id="spotify-height-fix">
+.music-inner iframe {
+    width: 100% !important;
+    height: 380px !important;
+    min-height: 380px !important;
+    display: block !important;
+}
+</style>
+
+<style id="music-final-layout">
+
+.music-inner {
+    width: 100%;
+    max-width: 820px !important;
+    margin: 0 auto;
+}
+
+.music-inner h1 {
+    font-size: clamp(42px, 4vw, 56px) !important;
+    font-weight: 400;
+    margin-top: 0 !important;
+    margin-bottom: 32px !important;
+}
+
+.music-inner iframe {
+    border-radius: 16px !important;
+    outline: 3px solid rgba(181, 166, 206, 0.18);
+    outline-offset: 4px;
+    box-shadow: 0 12px 32px rgba(40, 35, 65, 0.08);
+}
+
+#spotify-full-link {
+    margin-top: 24px !important;
+    font-size: 14px !important;
+}
+
+.music-page {
+    padding: 32px 28px !important;
+    align-items: center;
+    justify-content: center;
+}
+
+@media (max-width: 650px) {
+    .music-inner h1 {
+        margin-bottom: 24px !important;
+    }
+
+    .music-page {
+        padding: 28px 20px !important;
+    }
+}
+
+</style>
+
+
+<style id="album-collection-layout">
+
+.music-page {
+    padding: 42px 28px 48px !important;
+    align-items: flex-start !important;
+}
+
+.music-inner {
+    width: 100%;
+    max-width: 880px !important;
+    margin: 0 auto;
+}
+
+.music-inner h1 {
+    font-size: clamp(44px, 4vw, 58px) !important;
+    margin: 0 0 26px !important;
+}
+
+#favorite-albums h2,
+#playlist-heading {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 27px;
+    font-weight: 500;
+    font-style: normal;
+    
+    margin: 0 0 18px;
+}
+
+.album-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 26px;
+}
+
+.album-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    
+    text-decoration: none !important;
+    transition: transform .25s ease;
+}
+
+.album-item:hover {
+    transform: translateY(-5px);
+}
+
+.album-item img,
+.album-placeholder {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 0;
+    box-shadow: 0 5px 16px rgba(30,30,60,.12);
+}
+
+.album-placeholder {
+    display: grid;
+    place-items: center;
+    
+    font-size: 36px;
+}
+
+.album-name {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+.album-artist {
+    font-size: 12px;
+    opacity: .7;
+    margin-top: 2px;
+}
+
+#playlist-heading {
+    margin-top: 36px;
+}
+
+.music-inner iframe {
+    width: 100% !important;
+    height: 380px !important;
+    border-radius: 14px !important;
+    outline: none !important;
+    box-shadow: 0 10px 30px rgba(30,30,60,.08);
+}
+
+#spotify-full-link {
+    margin-top: 20px !important;
+}
+
+@media (max-width: 650px) {
+    .album-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 20px;
+    }
+
+    .music-page {
+        padding: 32px 24px !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .album-item {
+        transition: none;
+    }
+
+    .album-item:hover {
+        transform: none;
+    }
+}
+
+</style>
+
+
+<style id="music-unified-theme">
+
+
+.music-page,
+.music-inner,
+#favorite-albums,
+.album-grid {
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+.music-inner h1,
+#favorite-albums h2,
+#playlist-heading,
+.album-item,
+.album-name,
+.album-artist,
+#spotify-full-link,
+#spotify-full-link a {
+    color: inherit !important;
+}
+
+.music-page,
+.music-inner {
+    color: inherit !important;
+}
+
+.album-artist {
+    opacity: .7;
+}
+
+</style>
+
+
+<style id="music-shared-theme">
+
+.page .grid {
+    grid-template-columns: 1fr;
+}
+
+
+
+html:not(.dark) body {
+    background-color: #EDE8F4;
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            rgba(100,100,120,0.035) 0px,
+            transparent 1px,
+            transparent 3px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            rgba(100,100,120,0.035) 0px,
+            transparent 1px,
+            transparent 3px
+        ),
+        radial-gradient(
+            ellipse at 15% 15%,
+            rgba(255,255,255,0.8),
+            transparent 55%
+        ),
+        radial-gradient(
+            ellipse at 85% 70%,
+            rgba(190,178,222,0.5),
+            transparent 60%
+        ),
+        linear-gradient(
+            125deg,
+            #F7F4F8 0%,
+            #F0EDF6 35%,
+            #DCD5EB 70%,
+            #E9E4F1 100%
+        );
+    background-attachment: fixed;
+}
+
+html.dark body {
+    background:
+        linear-gradient(#08122299, #081222c9),
+        url('assets/starry-night.jpg')
+        center 55% / cover no-repeat fixed;
+    color: #F6F3EB;
+}
+
+body main,
+body main section {
+    background: transparent;
+}
+
+html.dark .tile {
+    background: rgba(24,34,57,0.84);
+    border-color: rgba(216,222,249,0.17);
+}
+
+html.dark .tile p {
+    color: #F0EDF0;
+}
+
+html.dark footer {
+    background: #141B2B !important;
+}
+
+
+
+.music-page,
+.music-inner,
+#favorite-albums,
+.album-grid {
+    background: transparent !important;
+    color: inherit !important;
+}
+
+html.dark .music-inner h1,
+html.dark #favorite-albums h2,
+html.dark #playlist-heading,
+html.dark .album-name,
+html.dark .album-artist,
+html.dark #spotify-full-link a {
+    color: #F0EDF0 !important;
+}
+
+html.dark footer {
+    background: #141B2B !important;
+}
+
+</style>
+
+<meta name="description" content="Favorite albums and a personal music collection.">
+</head><body><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="beyond.html">Beyond Work</a><button id="themeToggle" type="button" aria-label="Switch color theme">☾</button></nav>
+<main class="music-page">
+    <section class="music-inner">
+        
+        <div class="beyond-back-row">
+            <a class="beyond-back" href="beyond.html">
+                &larr; Back to Beyond Work
+            </a>
+        </div>
+        <h1>Music.</h1>
+    
+        
+
+        
+<section id="favorite-albums">
+    <h2>Favorite Albums</h2>
+    <div class="album-grid">
+
+        <a class="album-item"
+           href="https://open.spotify.com/search/Urban%20Emotions%20Hins%20Cheung"
+           target="_blank"
+           rel="noopener noreferrer">
+            <img src="assets/albums/urban-emotions.jpg" alt="Urban Emotions album cover" loading="lazy">
+            <span class="album-name">Urban Emotions</span>
+            <span class="album-artist">Hins Cheung</span>
+        </a>
+    
+
+        <a class="album-item"
+           href="https://open.spotify.com/search/rice%20%26%20shine%20Eason%20Chan"
+           target="_blank"
+           rel="noopener noreferrer">
+            <img src="assets/albums/rice-and-shine.jpg" alt="rice &amp; shine album cover" loading="lazy">
+            <span class="album-name">rice &amp; shine</span>
+            <span class="album-artist">Eason Chan</span>
+        </a>
+    
+
+        <a class="album-item"
+           href="https://open.spotify.com/search/%E5%94%B1%E9%81%8A%20Faye%20Wong"
+           target="_blank"
+           rel="noopener noreferrer">
+            <img src="assets/albums/sing-and-play.jpg" alt="唱遊 album cover" loading="lazy">
+            <span class="album-name">唱遊</span>
+            <span class="album-artist">Faye Wong</span>
+        </a>
+    
+
+        <a class="album-item"
+           href="https://open.spotify.com/search/L.O.V.E.%20Eason%20Chan"
+           target="_blank"
+           rel="noopener noreferrer">
+            <img src="assets/albums/love.jpg" alt="L.O.V.E. album cover">
+            <span class="album-name">L.O.V.E.</span>
+            <span class="album-artist">Eason Chan</span>
+        </a>
+    
+    </div>
+</section>
+<h2 id="playlist-heading">My Playlist</h2>
+
+<iframe
+            title="My Spotify Playlist"
+            src="https://open.spotify.com/embed/playlist/6XWbH9zEWP97XNLC1fZNFq"
+            width="100%"
+            height="380"
+            style="border:0;border-radius:12px;"
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            allowfullscreen
+            loading="lazy">
+        </iframe>
+<p id="spotify-full-link" style="text-align:center; margin:12px 0 0; font-size:13px;">
+    <a href="https://open.spotify.com/playlist/6XWbH9zEWP97XNLC1fZNFq"
+       target="_blank"
+       rel="noopener noreferrer"
+       style="color:inherit; text-decoration:none;">
+        Listen to the full playlist on Spotify ↗
+    </a>
+</p>
+
+    </section>
+</main>
+<footer>© 2026 Zexi Liu</footer><script src="theme.js"></script></body></html>

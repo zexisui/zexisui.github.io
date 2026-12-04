@@ -1,2 +1,22 @@
-.env
+
+# macOS
+.DS_Store
+._*
+
+# Local backups
+*.bak
+*.zip
+
+# Original private gallery photos
+/assets/Gallery/
+
+# Python cache and environments
+__pycache__/
+*.pyc
+.venv/
 venv/
+
+# Editor settings
+.vscode/
+.idea/
+

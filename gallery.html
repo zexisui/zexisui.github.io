@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Gallery | Zexi Liu</title><script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,500&family=Inter:wght@400;500;600&display=swap"><link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="gallery.css">
+<meta name="description" content="A personal collection of moments, places, and travel memories.">
+</head>
+<body>
+<nav aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="beyond.html">Beyond Work</a><button id="themeToggle" type="button" aria-label="Switch color theme">☾</button></nav>
+<main class="gallery-page">
+
+    <div class="beyond-back-row">
+        <a class="beyond-back" href="beyond.html">
+            &larr; Back to Beyond Work
+        </a>
+    </div>
+
+    <header class="gallery-heading">
+        <h1>Gallery.</h1>
+        <p>A collection of moments, places, and memories.</p>
+    </header>
+
+    <div id="gallery-filters" class="gallery-filters"></div>
+    <div id="gallery-grid" class="gallery-grid"></div>
+
+</main>
+
+<dialog id="gallery-lightbox">
+    <button id="gallery-close" aria-label="Close">&times;</button>
+    <button id="gallery-prev" aria-label="Previous photo">&#10094;</button>
+    <img id="gallery-full" alt="">
+    <button id="gallery-next" aria-label="Next photo">&#10095;</button>
+    <span id="gallery-counter"></span>
+</dialog>
+
+<footer>© 2026 Zexi Liu</footer>
+<script src="theme.js"></script>
+<script src="gallery-data.js"></script>
+<script src="gallery.js"></script>
+</body>
+</html>

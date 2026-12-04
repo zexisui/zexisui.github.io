@@ -1,0 +1,307 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Projects | Zexi Liu</title><script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,500&family=Inter:wght@400;500;600&display=swap"><link rel="stylesheet" href="style.css">
+
+
+<style id="project-layout">
+.page .grid {
+    grid-template-columns: 1fr;
+}
+</style>
+
+<style id="projects-home-theme">
+
+html:not(.dark) body {
+    background-color: #EDE8F4;
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            rgba(100,100,120,0.035) 0px,
+            transparent 1px,
+            transparent 3px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            rgba(100,100,120,0.035) 0px,
+            transparent 1px,
+            transparent 3px
+        ),
+        radial-gradient(
+            ellipse at 15% 15%,
+            rgba(255,255,255,0.8),
+            transparent 55%
+        ),
+        radial-gradient(
+            ellipse at 85% 70%,
+            rgba(190,178,222,0.5),
+            transparent 60%
+        ),
+        linear-gradient(
+            125deg,
+            #F7F4F8 0%,
+            #F0EDF6 35%,
+            #DCD5EB 70%,
+            #E9E4F1 100%
+        );
+    background-attachment: fixed;
+}
+
+html.dark body {
+    background:
+        linear-gradient(#08122299, #081222c9),
+        url('assets/starry-night.jpg')
+        center 55% / cover no-repeat fixed;
+    color: #F6F3EB;
+}
+
+body main,
+body main section {
+    background: transparent;
+}
+
+html.dark .tile {
+    background: rgba(24,34,57,0.84);
+    border-color: rgba(216,222,249,0.17);
+}
+
+html.dark .tile p {
+    color: #F0EDF0;
+}
+
+html.dark footer {
+    background: #141B2B !important;
+}
+
+</style>
+
+
+<style id="project-redesign">
+.project-showcase {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px;
+    align-items: stretch;
+    margin-top: 30px;
+}
+.project-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid rgba(130,140,170,.3);
+    border-radius: 14px;
+    background: rgba(150,150,180,.055);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 35px rgba(70,80,120,.13);
+}
+.project-visual {
+    padding: 22px 24px 14px;
+    background: rgba(130,120,190,.13);
+    color: inherit;
+}
+.project-card.hotel .project-visual {
+    background: rgba(80,155,170,.13);
+}
+.project-visual svg {
+    width: 100%;
+    height: 145px;
+    display: block;
+}
+.visual-caption {
+    text-align: center;
+    font-size: .76rem;
+    letter-spacing: .06em;
+    opacity: .8;
+}
+.project-content {
+    padding: 26px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.project-content h3 {
+    font-size: 1.25rem;
+    line-height: 1.45;
+    margin: 0;
+}
+.project-content p {
+    font-size: .95rem;
+    line-height: 1.7;
+    margin: 0;
+}
+.project-type {
+    font-size: .72rem;
+    letter-spacing: .12em;
+    opacity: .7;
+}
+.project-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 14px 0;
+}
+.project-metric strong {
+    display: block;
+    font-size: clamp(1.15rem, 2vw, 1.65rem);
+    font-weight: 600;
+    color: inherit;
+}
+.project-metric span {
+    display: block;
+    font-size: .72rem;
+    line-height: 1.5;
+    opacity: .75;
+}
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+.project-tags span {
+    padding: 5px 10px;
+    border-radius: 5px;
+    background: rgba(130,120,190,.14);
+    font-size: .75rem;
+}
+.hotel .project-tags span {
+    background: rgba(80,155,170,.14);
+}
+.project-link {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: auto;
+    padding-top: 18px;
+    border-top: 1px solid rgba(130,140,170,.25);
+    text-decoration: none;
+    font-size: .9rem;
+    color: inherit;
+}
+.project-link:hover {
+    text-decoration: underline;
+}
+.project-link svg {
+    width: 19px;
+    height: 19px;
+    fill: currentColor;
+}
+.project-contribution {
+    padding: 12px 0;
+}
+@media (max-width: 800px) {
+    .project-showcase {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+<meta name="description" content="Selected projects in business analytics, machine learning, forecasting, and MLOps.">
+</head><body><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html" aria-current="page">Projects</a><a href="beyond.html">Beyond Work</a><button id="themeToggle" type="button" aria-label="Switch color theme">☾</button></nav><main><section class="page"><h1>Projects.</h1>
+<div class="project-showcase">
+
+<article class="project-card retail">
+    <div class="project-visual">
+        <svg viewBox="0 0 320 145" aria-hidden="true">
+            <g stroke="currentColor" opacity=".13">
+                <path d="M10 25H310 M10 55H310 M10 85H310 M10 115H310"/>
+                <path d="M60 10V130 M120 10V130 M180 10V130 M240 10V130 M300 10V130"/>
+            </g>
+            <path d="M10 110 L30 94 50 105 70 60 90 91 110 73 130 100 150 46 170 65 190 28 210 78 230 50 250 72 270 30 290 49 310 20"
+                fill="none" stroke="#8799d1" stroke-width="2.8" stroke-linejoin="round"/>
+            <path d="M10 106 Q30 90 50 95 T90 76 T130 78 T170 55 T210 54 T250 58 T290 35 L310 28"
+                fill="none" stroke="#b18acb" stroke-width="2.5" stroke-dasharray="6 4"/>
+        </svg>
+        <div class="visual-caption">PREDICTIVE &amp; PRESCRIPTIVE ANALYTICS</div>
+    </div>
+    <div class="project-content">
+        <div class="project-type">01 / INDIVIDUAL PROJECT</div>
+        <h3>Retail Demand Forecasting &amp; Inventory Optimization</h3>
+        <p>Integrated LSTM-based demand forecasting with cost-sensitive inventory policies to support retail decision-making.</p>
+
+        <div class="project-metrics">
+            <div class="project-metric">
+                <strong>17.79%</strong>
+                <span>Lower MAE</span>
+            </div>
+            <div class="project-metric">
+                <strong>27.93%</strong>
+                <span>Lower RMSE</span>
+            </div>
+            <div class="project-metric">
+                <strong>30.55%</strong>
+                <span>Lower simulated inventory cost</span>
+            </div>
+        </div>
+
+        <div class="project-tags">
+            <span>Python</span>
+            <span>PyTorch</span>
+            <span>LSTM</span>
+            <span>Decision Analytics</span>
+        </div>
+
+        <a class="project-link"
+           href="https://github.com/zexisui/retail-demand-forecasting"
+           target="_blank" rel="noopener noreferrer">
+            
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.09 1.15a10.7 10.7 0 0 1 5.62 0c2.15-1.45 3.09-1.15 3.09-1.15.62 1.55.23 2.7.12 2.98.72.79 1.15 1.79 1.15 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.03.76 2.08v3.1c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75z"/>
+</svg>
+ View on GitHub &#8599;
+        </a>
+    </div>
+</article>
+
+<article class="project-card hotel">
+    <div class="project-visual">
+        <svg viewBox="0 0 320 145" aria-hidden="true">
+            <g fill="none" stroke="#80a8b5" stroke-width="1.5">
+                <rect x="15" y="15" width="120" height="40" rx="7"/>
+                <rect x="185" y="15" width="120" height="40" rx="7"/>
+                <rect x="15" y="90" width="120" height="40" rx="7"/>
+                <rect x="185" y="90" width="120" height="40" rx="7"/>
+                <path d="M135 35H185 m-7 -5 l7 5 -7 5"/>
+                <path d="M245 55V90 m-5 -7 l5 7 5 -7"/>
+                <path d="M185 110H135 m7 -5 l-7 5 7 5"/>
+                <path d="M75 90V55 m-5 7 l5 -7 5 7"/>
+            </g>
+            <g fill="currentColor" font-size="12" text-anchor="middle">
+                <text x="75" y="39">Train</text>
+                <text x="245" y="39">Deploy</text>
+                <text x="245" y="114">Monitor</text>
+                <text x="75" y="114">Retrain</text>
+            </g>
+        </svg>
+        <div class="visual-caption">MACHINE LEARNING LIFECYCLE</div>
+    </div>
+    <div class="project-content">
+        <div class="project-type">02 / TEAM PROJECT</div>
+        <h3>Hotel Booking Cancellation — End-to-End MLOps</h3>
+        <p>Collaboratively built an automated machine learning system for hotel booking cancellation prediction.</p>
+
+        <div class="project-contribution">
+            <p><strong>My Contributions</strong></p>
+            <p>Training orchestration, containerized training services, one-command startup and drift-triggered automatic retraining.</p>
+        </div>
+
+        <div class="project-tags">
+            <span>Python</span>
+            <span>Prefect</span>
+            <span>Docker</span>
+            <span>MLflow</span>
+        </div>
+
+        <a class="project-link"
+           href="https://github.com/zhangaiyou07/hotel-cancellation-mlops"
+           target="_blank" rel="noopener noreferrer">
+            
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.09 1.15a10.7 10.7 0 0 1 5.62 0c2.15-1.45 3.09-1.15 3.09-1.15.62 1.55.23 2.7.12 2.98.72.79 1.15 1.79 1.15 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.03.76 2.08v3.1c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75z"/>
+</svg>
+ View on GitHub &#8599;
+        </a>
+    </div>
+</article>
+
+</div>
+</section></main><footer>© 2026 Zexi Liu</footer><script src="theme.js"></script><script src="projects.js"></script></body></html>

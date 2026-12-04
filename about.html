@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About | Zexi Liu</title>
+
+<script>
+try {
+    if (localStorage.getItem('theme') === 'dark')
+        document.documentElement.classList.add('dark');
+} catch(e) {}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,500&family=Lora:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="about.css">
+<meta name="description" content="Education, professional experience, and analytical skills of Zexi Liu.">
+</head>
+
+<body class="journey-body">
+
+<nav aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a aria-current="page" href="about.html">About</a>
+    <a href="projects.html">Projects</a>
+    <a href="beyond.html">Beyond Work</a>
+    <button aria-label="Switch color theme" id="themeToggle" type="button">☾</button>
+</nav>
+
+<main class="journey">
+
+<!-- EDUCATION -->
+
+<section class="journey-section" id="education">
+
+<h2>Education</h2>
+
+<div class="journey-grid">
+
+<article class="journey-card wide">
+    <div class="institution">
+        <img class="school-logo mcgill" src="assets/mcgill.png" alt="McGill University">
+        <div>
+            <span class="location">Montréal, Canada</span>
+            <h3>McGill University</h3>
+        </div>
+    </div>
+
+    <div class="degree-grid">
+        <div>
+            <h4>Master of Management in Analytics</h4>
+            <p class="period">July 2026 – Present</p>
+            <p>Recipient of Merit-Based Entrance Scholarship</p>
+        </div>
+
+        <div>
+            <h4>Bachelor of Commerce in Business Analytics</h4>
+            <p class="period">August 2023 – May 2026</p>
+            <p>Graduated on the Dean’s Honour List (Top 10% of the Faculty)</p>
+        </div>
+    </div>
+</article>
+
+<article class="journey-card">
+<span class="card-date">January – May 2025</span>
+    <span class="location">Singapore</span>
+    <img class="school-logo" src="assets/nus-clean.png" alt="NUS">
+    <h3>National University of Singapore</h3>
+    <h4>International Exchange Student</h4>
+    
+</article>
+
+<article class="journey-card">
+<span class="card-date">July 2025</span>
+    <span class="location">Shanghai, China</span>
+    <img class="school-logo" src="assets/sjtu-clean.png" alt="SJTU">
+    <h3>Shanghai Jiao Tong University</h3>
+    <h4>Summer Exchange Program</h4>
+    
+</article>
+
+</div>
+</section>
+
+<!-- EXPERIENCE -->
+
+<section class="journey-section" id="experience">
+
+<h2>Professional Experience</h2>
+
+<div class="journey-grid">
+
+<article class="journey-card wide">
+<span class="card-date">September 2026 – Present</span>
+    <div class="institution">
+        <img class="company-logo" src="assets/novartis-clean.png" alt="Novartis">
+        <div>
+            <span class="location">Montréal, Canada</span>
+            <h3>Novartis Pharma Canada Inc.</h3>
+<p class="company-description">A global pharmaceutical company focused on developing innovative medicines.</p>
+            <h4>Data Modeler — MMA Program Capstone Project</h4>
+            
+        </div>
+    </div>
+
+    
+<p class="story">
+        Working with healthcare professional data to understand behavioral patterns across segments, developing classification models and evaluating feature importance to support targeted engagement strategies.
+    </p>
+</article>
+
+<article class="journey-card">
+<span class="card-date">January – April 2026</span>
+    <img class="company-logo" src="assets/nextdriv-clean.png" alt="Nextdriv">
+    <span class="location">Montréal, Canada</span>
+    <h3><a href="https://nextdriv.ca/" target="_blank" rel="noopener noreferrer">Nextdriv ↗</a></h3>
+<p class="company-description">Decision-support software for electric fleets.</p>
+    <h4>Student Consultant</h4>
+    
+    
+<p class="story">
+        Explored market trends and government funding opportunities in the electric fleet industry, developed business recommendations, and conducted stakeholder outreach that helped secure a prospective client meeting.
+    </p>
+</article>
+
+<article class="journey-card">
+<span class="card-date">May – August 2024</span>
+    <img class="company-logo" src="assets/pipechina.png" alt="PipeChina">
+    <span class="location">Jiangsu, China</span>
+    <h3>PipeChina</h3>
+<p class="company-description">China’s national oil and gas pipeline network operator.</p>
+    <p class="division">Emergency Maintenance Division</p>
+    <h4>Finance &amp; Data Analytics Intern</h4>
+    
+    
+<p class="story">
+        Analyzed five years of project cost data using Excel PivotTables and VLOOKUP, while independently managing financial data extraction and reporting during a staff transition.
+    </p>
+</article>
+
+</div>
+</section>
+
+<!-- TECHNICAL SKILLS -->
+
+<section class="journey-section" id="skills">
+
+<h2>Technical Skills</h2>
+
+<div class="journey-card skills-card">
+
+<div class="tools-side">
+    <h3>Tools &amp; Technologies</h3>
+
+    <div class="tools-grid">
+
+        <div class="tool">
+            <img src="https://cdn.simpleicons.org/python/3776AB" alt="">
+            <span>Python</span>
+        </div>
+
+        <div class="tool">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5">
+                <ellipse cx="24" cy="10" rx="15" ry="6"/>
+                <path d="M9 10v28c0 8 30 8 30 0V10M9 24c0 8 30 8 30 0"/>
+            </svg>
+            <span>SQL</span>
+        </div>
+
+        <div class="tool">
+            <img src="assets/tableau.svg" alt="">
+            <span>Tableau</span>
+        </div>
+
+        <div class="tool">
+            <svg viewBox="0 0 48 48" fill="#E8B923">
+                <rect x="5" y="25" width="10" height="19" rx="2"/>
+                <rect x="19" y="14" width="10" height="30" rx="2"/>
+                <rect x="33" y="4" width="10" height="40" rx="2"/>
+            </svg>
+            <span>Power BI</span>
+        </div>
+
+        <div class="tool">
+            <svg viewBox="0 0 48 48">
+                <rect x="13" y="4" width="31" height="40" rx="3" fill="#217346"/>
+                <path d="M24 6v36M34 6v36M15 17h27M15 29h27" stroke="#83C9A0" stroke-width="1.5"/>
+                <rect x="2" y="12" width="25" height="25" rx="2" fill="#185C37"/>
+                <path d="M9 18l11 13M20 18L9 31" stroke="white" stroke-width="3"/>
+            </svg>
+            <span>Excel</span>
+        </div>
+
+    </div>
+</div>
+
+<div class="expertise-side">
+    <h3>Analytical Expertise</h3>
+
+    <div class="expertise">
+        <h4>Predictive Modeling</h4>
+        <p>Machine Learning &amp; Deep Learning</p>
+    </div>
+
+    <div class="expertise">
+        <h4>Quantitative Methods</h4>
+        <p>Statistical Analysis &amp; Optimization</p>
+    </div>
+
+    <div class="expertise">
+        <h4>Specialized Analytics</h4>
+        <p>NLP &amp; Time Series</p>
+    </div>
+</div>
+
+</div>
+</section>
+
+</main>
+
+<footer>© 2026 Zexi Liu</footer>
+
+<script src="theme.js"></script>
+<script src="about.js"></script>
+
+</body>
+</html>
